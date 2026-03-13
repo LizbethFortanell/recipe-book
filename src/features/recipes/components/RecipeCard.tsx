@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import type { Recipe } from "../types";
 
 const PLACEHOLDER_IMAGE = "https://placehold.co/400x300?text=Sin+Imagen";
@@ -11,7 +12,7 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
   const [imgError, setImgError] = useState(false);
 
   return (
-    <div className="bg-white rounded-lg shadow-md overflow-hidden">
+    <Link to={`/recipes/${recipe.id}`} className="block bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
       <img
         src={imgError ? PLACEHOLDER_IMAGE : recipe.imageUrl}
         alt={recipe.name}
@@ -32,6 +33,6 @@ export function RecipeCard({ recipe }: RecipeCardProps) {
           </span>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }

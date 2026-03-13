@@ -1,4 +1,6 @@
+import { Routes, Route } from "react-router-dom";
 import { RecipeList } from "./features/recipes/components/RecipeList";
+import { RecipeDetailPage } from "./features/recipes/pages/RecipeDetailPage";
 
 function App() {
   return (
@@ -9,7 +11,10 @@ function App() {
         </div>
       </header>
       <main className="max-w-7xl mx-auto px-4 py-8">
-        <RecipeList />
+        <Routes>
+          <Route path="/" element={<RecipeList />} />
+          <Route path="/recipes/:id" element={<RecipeDetailPage />} />
+        </Routes>
       </main>
     </div>
   );
