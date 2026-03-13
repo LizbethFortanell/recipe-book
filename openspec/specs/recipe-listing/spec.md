@@ -17,6 +17,10 @@ The system SHALL fetch the list of recipes from `GET /recipes` using RTK Query w
 - **WHEN** the API returns an empty array
 - **THEN** the system displays a message indicating no recipes are available
 
+#### Scenario: Filtered empty state
+- **WHEN** the API returns recipes but active filters match none of them
+- **THEN** the system displays a "no results" message suggesting to adjust or clear filters
+
 ### Requirement: Display recipe cards with required information
 Each recipe card SHALL display the recipe image, name, category, difficulty, and preparation time.
 
